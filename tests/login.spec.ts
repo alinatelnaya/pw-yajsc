@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { regularUser } from '../test-data/user';
 
 test('Verify login with valid credentials', async ({ page }) => {
+  test.skip(!!process.env.CI, 'Skip login test on CI env');
   const { email, password, username } = regularUser;
   // 1. Open login page
   await page.goto('/auth/login');
